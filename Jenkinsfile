@@ -1,18 +1,14 @@
-```groovy
 pipeline {
     agent any
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-
         PYTHON = "C:\\Users\\Anirudh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
-
         DOCKER = "C:\\Users\\Anirudh\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
     }
 
     stages {
-
         stage('1. Checkout Code') {
             steps {
                 checkout scm
@@ -42,10 +38,8 @@ pipeline {
         success {
             echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
         }
-
         failure {
             echo "Pipeline failed. Check Console Output."
         }
     }
 }
-```
